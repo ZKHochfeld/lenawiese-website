@@ -116,6 +116,8 @@
   #sheet .refs .r{font-size:13px;padding:7px 0;border-bottom:1px solid #ece3d3}
   #sheet .refs .r b{font-weight:600}
   #sheet .refs .r .v{color:var(--terra)}
+  #sheet .refs .r a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:2px}
+  #sheet .refs .r a:hover{color:var(--terra)}
 
   /* ===== REGISTER MODE ===== */
   #register{position:fixed;inset:0;background:var(--paper);color:var(--ink);z-index:10;
@@ -255,7 +257,13 @@ const N=[
    refs:[['2025','Verdrängungspolitik durch die Task Force','sub\\urban'],['2022','How tenants react to rent increases','Urban Studies']]},
   {id:'A2',t:'field',x:40,y:13,c:'F.02',label:'Taskforce Problemimmobilie',
    body:'Die Duisburger Task Force als Instrument der Verdrängung, dokumentiert seit 2021.',
-   refs:[['2026','Modell für die BRD: Normalisierter Antiziganismus','Berliner Gazette'],['2026','Antiziganistische Räumungspolitik','Berliner Gazette']]},
+   refs:[
+    ['2026','Modell für die BRD: Normalisierter Antiziganismus in Duisburg','Berliner Gazette','https://berlinergazette.de/de/modell-fuer-die-brd-normalisierter-antiziganismus-in-duisburg/'],
+    ['2026','Antiziganistische Räumungspolitik. Zehn Jahre dasselbe Skript in Duisburg','Berliner Gazette','https://berlinergazette.de/de/antiziganistische-raeumungspolitik-zehn-jahre-dasselbe-skript-in-duisburg/'],
+    ['2025','Verdrängungspolitik durch die „Task Force Problemimmobilien"','sub\\urban','https://doi.org/10.36900/suburban.v13i2/3.1019'],
+    ['2024','Wohnungsräumung statt Problemlösung','DeZIMinutes 15','https://www.dezim-institut.de/publikationen/publikation-detail/wohnungsraeumung-statt-problemloesung/'],
+    ['2024','Wenn die Taskforce zweimal klingelt','analyse & kritik','https://www.akweb.de/bewegung/repression-gegen-romnja-in-duisburg-hochfeld-laesst-die-stadt-sogenannte-problemimmobilien-raeumen/'],
+    ['2024','„Taskforce Schrottimmobilie" und die Mär von der Aufwertung','Europa-Lokal','https://www.uni-due.de/imperia/md/content/iaq/europalokal_prekarisierung_in_duisburg_kuksdu_e.v.pdf']]},
   {id:'B',t:'field',x:83,y:19,c:'F.03',label:'Ultranationalismus & Geschlecht',
    body:'Frauen bei den Grauen Wölfen, Nation, Antifeminismus und ultranationalistische Rollenbilder.',
    refs:[['2026','Die „ideale Türkin" und der antikurdische Rassismus','IAKR-Jahresbericht'],['2022','Frauen in ultranationalistischen Szenen','bpb'],['2020','Ich bin stolz, Türkin zu sein','Beltz Juventa']]},
@@ -325,7 +333,7 @@ function openNode(id){const n=by[id];
   document.getElementById('sp').innerHTML=n.body;
   const sr=document.getElementById('sr');
   if(n.refs&&n.refs.length){sr.style.display='block';sr.innerHTML='<div class="k" style="margin-bottom:8px">Ausgewählte Arbeiten</div>'+
-    n.refs.map(r=>`<div class="r"><b>${r[0]}</b> · ${r[1]} <span class="v">${r[2]}</span></div>`).join('');}
+    n.refs.map(r=>`<div class="r"><b>${r[0]}</b> · ${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener noreferrer">${r[1]}</a>`:r[1]} <span class="v">${r[2]}</span></div>`).join('');}
   else sr.style.display='none';
   sheet.classList.add('on');
   sheet.removeAttribute('inert');
