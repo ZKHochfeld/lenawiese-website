@@ -431,7 +431,7 @@ const PRESSE=[
 
 // ===== Register rendering =====
 const regBody=document.getElementById('regBody'), regControls=document.getElementById('regControls');
-const VIEWS=[['thematisch','Thematisch'],['chronologie','Chronologie'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['presse','Presse'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
+const VIEWS=[['chronologie','Chronologie'],['thematisch','Thematisch'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['presse','Presse'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
 function ent(id,ti,sub,mt,url){
   const title=url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${ti} ↗</a>`:ti;
   return `<div class="entry"><span class="id mono">${id}</span><span class="ti">${title}${sub?`<small>${sub}</small>`:''}</span><span class="mt">${mt||''}</span></div>`;
@@ -558,9 +558,9 @@ tF.onclick=()=>{
   tF.setAttribute('aria-pressed','true');tR.setAttribute('aria-pressed','false');
   feld.removeAttribute('inert');intro.removeAttribute('inert');reg.setAttribute('inert','');
 };
-tR.onclick=()=>openReg('thematisch');
+tR.onclick=()=>openReg('chronologie');
 document.querySelectorAll('#entry button').forEach(b=>b.onclick=()=>openReg(b.dataset.open));
-renderRegister('thematisch');
+renderRegister('chronologie');
 </script>
 </body>
 </html>
