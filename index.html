@@ -377,6 +377,7 @@ const PUBS=[
   {y:'2018', s:2018.1, t:'„Ich bin stolz, Türkin zu sein!" Ultranationalistische Einstellungen von Mädchen und jungen Frauen bei den Grauen Wölfen', v:'Betrifft Mädchen 4 (2018), S. 164–169', m:'mit Kemal Bozay', g:'Graue Wölfe'},
 ];
 const VORTRAEGE=[
+  {y:'2026', s:2026.95, t:'Die Duisburger „Taskforce Problemimmobilien" – kritische Perspektiven', v:'Podiumsdiskussion, Fachtag „Fokus Duisburg: Soziale Aushandlung der EU-Migration", Kompetenzstelle gegen Antiziganismus (Stiftung niedersächsische Gedenkstätten) mit Solidarische Gesellschaft der Vielen e.V. und DIFIS, Kulturzentrum Hundesalon, Duisburg-Hochfeld, 27.11.2026', m:'mit Peter Birke, Joachim Krauß', g:'Stadtforschung'},
   {y:'2026', s:2026.9, t:'Gemeinsam sind wir weniger verzweifelt — Denkraum 1: Uns gehört die Zuversicht. Über Grenzen, Ausgrenzung und die Entgrenzung unserer Handlungsspielräume', v:'Gespräch, Lokal Harmonie, Duisburg-Ruhrort, 28.10.2026', m:'mit Thorsten Schlee u. a.', g:'Stadtforschung'},
   {y:'2026', s:2026.87, t:'Mehrfache Marginalisierung – Auswirkungen auf Teilhabe und Chancen', v:'Tisch 1, Multiplikator*innen-Workshop „Feministische Kinder- und Jugendarbeit – Bewegungs-/Sportpädagogik: flinta* und queere Jugendliche kontinuierlich anbinden und empowern", Sidekick e.V. in Kooperation mit dem Zentrum für Erinnerungskultur, Duisburg, 16.10.2026', g:'Soziale Arbeit'},
   {y:'2026', s:2026.85, t:'Von der kommunalen Praxis zur bundespolitischen Blaupause: Sozial-rassistisches Profiling als Analysekategorie', v:'Roundtable, DeZIM Conference 2026 „The Contested Normality of Migration", Universität Bielefeld, 08.10.2026', m:'mit Till Meinelt, Thorsten Schlee (Chair: Joachim Krauß)', g:'Stadtforschung'},
@@ -405,10 +406,14 @@ const VORTRAEGE=[
   {y:'2018', s:2018.9, t:'Die ideale Türkin — Frauen bei den Grauen Wölfen', v:'Universität Osnabrück, 10.12.2018', g:'Graue Wölfe'},
   {y:'2018', s:2018.5, t:'Die ideale Türkin — Frauen bei den Grauen Wölfen', v:'AZ Aachen, 21.06.2018', g:'Graue Wölfe'},
 ];
+const PRESSE=[
+  {y:'2026', s:2026.96, t:'Taskforce „Problemimmobilien": „Die Menschen werden allein gelassen"', v:'WDR, 27.11.2026 · mit Lena Wiese', u:'https://www1.wdr.de/nrw/ruhrgebiet/duisburg/duisburg-schrottimmobilien-kritik-taskforce-100.html', g:'Stadtforschung'},
+  {y:'2026', s:2026.75, t:'Aktionsplan gegen Sozialbetrüger: Das Geschäft mit der Armut hinterlässt Opfer', v:'WDR, 18.09.2026 · mit Lena Wiese', u:'https://www1.wdr.de/politik/sozialbetrug-schrottimmobilien-duisburg-aktionsplan-100.html', g:'Stadtforschung'},
+];
 
 // ===== Register rendering =====
 const regBody=document.getElementById('regBody'), regControls=document.getElementById('regControls');
-const VIEWS=[['thematisch','Thematisch'],['chronologie','Chronologie'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
+const VIEWS=[['thematisch','Thematisch'],['chronologie','Chronologie'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['presse','Presse'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
 function ent(id,ti,sub,mt,url){
   const title=url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${ti} ↗</a>`:ti;
   return `<div class="entry"><span class="id mono">${id}</span><span class="ti">${title}${sub?`<small>${sub}</small>`:''}</span><span class="mt">${mt||''}</span></div>`;
@@ -436,10 +441,14 @@ function renderRegister(view){
   } else if(view==='vortraege'){
     h+=`<div class="rh">Vorträge · neueste zuerst</div>`;
     [...VORTRAEGE].sort((a,b)=>b.s-a.s).forEach(p=>h+=ent(p.y,p.t,(p.m?p.m+' · ':'')+p.v,p.g.toLowerCase()));
+  } else if(view==='presse'){
+    h+=`<div class="rh">Presse · neueste zuerst</div>`;
+    [...PRESSE].sort((a,b)=>b.s-a.s).forEach(p=>h+=ent(p.y,p.t,p.v,'presse',p.u));
   } else if(view==='chronologie'){
-    h+=`<div class="rh">Vita, Publikationen und Vorträge · eine Zeitachse</div>`;
+    h+=`<div class="rh">Vita, Publikationen, Vorträge und Presse · eine Zeitachse</div>`;
     const merged=[
       ...PUBS.map(p=>({s:p.s,y:p.y,t:p.t,sub:(p.m?p.m+' · ':'')+p.v,tag:'publikation',u:p.u})),
+      ...PRESSE.map(p=>({s:p.s,y:p.y,t:p.t,sub:p.v,tag:'presse',u:p.u})),
       ...VORTRAEGE.map(p=>({s:p.s,y:p.y,t:p.t,sub:(p.m?p.m+' · ':'')+p.v,tag:'vortrag'})),
       ...VITA.filter(v=>v.k!=='Ausbildung').map(v=>({s:v.s,y:v.y,t:v.t,sub:v.p,tag:v.k==='Promotion'?'promotion':(v.k==='Engagement'?'engagement':'station')}))
     ].sort((a,b)=>b.s-a.s);
