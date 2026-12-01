@@ -438,7 +438,7 @@ const PRESSE=[
 
 // ===== Register rendering =====
 const regBody=document.getElementById('regBody'), regControls=document.getElementById('regControls');
-const VIEWS=[['chronologie','Chronologie'],['thematisch','Thematisch'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['presse','Presse'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
+const VIEWS=[['chronologie','Chronologie'],['vita','Vita'],['publikationen','Publikationen'],['vortraege','Vorträge'],['presse','Presse'],['kontakt','Kontakt'],['impressum','Impressum'],['datenschutz','Datenschutz']];
 function ent(id,ti,sub,mt,url){
   const title=url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${ti} ↗</a>`:ti;
   return `<div class="entry"><span class="id mono">${id}</span><span class="ti">${title}${sub?`<small>${sub}</small>`:''}</span><span class="mt">${mt||''}</span></div>`;
@@ -450,13 +450,7 @@ function renderControls(active){
 function renderRegister(view){
   renderControls(view);
   let h='';
-  if(view==='thematisch'){
-    const groups=[['Felder',['A','A2','B','AK','P','D','C','C2','KSA']],['Leerstellen',['G1','G2','G3']],['Strategie & Aktivismus',['S','ST1','ST2','ST3']]];
-    groups.forEach(([title,ids])=>{h+=`<div class="rh">${title}</div>`;
-      ids.forEach(id=>{const n=by[id];const plain=n.body.replace(/<[^>]+>/g,'');const m=plain.match(/^.*?[^A-ZÄÖÜ]\.(?=\s|$)/);
-        h+=ent(n.c,n.label,n.t==='strat'?'':(m?m[0]:plain),({core:'analyse',praxis:'praxis',field:'feld',gap:'in arbeit',open:'offen',strat:'strategie'})[n.t]);});});
-    h+=`<div class="rh">Kontakt</div>`+ent('@','kontakt@lenawiese.de','Duisburg-Hochfeld · Instagram @wiese_lena_','—');
-  } else if(view==='vita'){
+  if(view==='vita'){
     [['Beruf & Engagement',v=>v.k!=='Ausbildung'],['Ausbildung',v=>v.k==='Ausbildung']].forEach(([title,f])=>{
       h+=`<div class="rh">${title}</div>`;
       VITA.filter(f).sort((a,b)=>b.s-a.s).forEach(v=>h+=ent(v.y,v.t,v.p,v.k.toLowerCase()));});
